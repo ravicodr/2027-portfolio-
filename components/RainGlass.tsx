@@ -12,6 +12,7 @@ uniform float dpr, time, desktop;
 uniform vec4 img;      // x, y, w, h of the artwork, CSS px
 uniform vec2 fade;     // left edge and width of the artwork fade
 
+const float DROP_SCALE = 0.5; // smaller number, smaller drops
 const vec3 NIGHT = vec3(0.031,0.031,0.039);
 
 float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
@@ -73,7 +74,7 @@ void sliders(vec2 p, float colW, float seed, inout float wiped){
     float t = time/period + h;
     float cyc = floor(t), f = fract(t);
     float k = hash(vec2(col+cyc*17.,seed+2.));
-    float H = res.y + 200.;
+    float H = res.y/DROP_SCALE + 200.;
     float s = f + .022*sin(f*40.+k*6.) + .009*sin(f*97.);   // stick and slip
     float y = s*H - 80.;
     float x0 = (col + .25 + .5*k)*colW;
@@ -104,11 +105,12 @@ void main(){
   vec2 p = vec2(gl_FragCoord.x, res.y*dpr - gl_FragCoord.y)/dpr;
   drop = vec4(0.);
   float wiped = 0.;
-  beads(p, 46., .42, 1.);
-  beads(p, 21., .34, 29.);
-  beads(p, 9., .22, 57.);
-  sliders(p, desktop > .5 ? 115. : 84., 5., wiped);
-  sliders(p + vec2(61.,0.), desktop > .5 ? 197. : 139., 91., wiped);
+  vec2 q = p / DROP_SCALE;
+  beads(q, 46., .42, 1.);
+  beads(q, 21., .34, 29.);
+  beads(q, 9., .22, 57.);
+  sliders(q, desktop > .5 ? 115. : 84., 5., wiped);
+  sliders(q + vec2(61.,0.), desktop > .5 ? 197. : 139., 91., wiped);
 
   // misted glass, cleared where a drop has run or the visitor has wiped
   float clean = smoothstep(.12, .75, texture2D(wipeTex, p/res).r);
@@ -121,7 +123,7 @@ void main(){
     vec2 n = drop.xy;
     float l = min(length(n),1.);
     // each drop is a tiny lens: it shows a flipped, wider view of what is behind it
-    vec3 lens = scene(p - n*drop.w*(2.2 + 2.6*l*l), 0.)*1.18 + .012;
+    vec3 lens = scene(p - n*drop.w*DROP_SCALE*(2.2 + 2.6*l*l), 0.)*1.18 + .012;
     lens *= 1. - .55*smoothstep(.55,1.,l)*(.6-.4*n.y);        // dark rim, heavier on top
     float glow = smoothstep(.2,.95,n.y)*smoothstep(1.,.45,l); // light pooled at the bottom
     lens += (lens*.9 + .07)*glow;
