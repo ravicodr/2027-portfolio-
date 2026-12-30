@@ -2,13 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply font-sans bg-cream text-ink antialiased overflow-x-hidden; }
-  ::selection { background: #f08a4b; color: #fff; }
+  body { @apply font-sans bg-night text-fog antialiased overflow-x-hidden; }
+  ::selection { background: #c1121f; color: #fff; }
 }
 
-@layer utilities {
+@keyframes fogDrift {
+  0%   { transform: translateX(-8%) scale(1.1); opacity: .55; }
+  50%  { transform: translateX(8%) scale(1.2);  opacity: .8; }
+  100% { transform: translateX(-8%) scale(1.1); opacity: .55; }
 }
+@keyframes flicker {
+  0%, 94%, 100% { opacity: 0; }
+  95% { opacity: .55; } 96% { opacity: 0; } 97% { opacity: .35; } 98% { opacity: 0; }
+}
+.fog { animation: fogDrift 22s ease-in-out infinite; }
+.lightning { animation: flicker 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .fog, .lightning { animation: none; } }
+
+@keyframes skyFlash {
+  0%, 94%, 100% { filter: brightness(1); }
+  95% { filter: brightness(3.2); } 96% { filter: brightness(1); } 97% { filter: brightness(2.2); } 98% { filter: brightness(1); }
+}
+@keyframes winBlink { 0%, 100% { opacity: .9; } 50% { opacity: .15; } }
+@keyframes redPulse { 0%, 100% { box-shadow: 0 0 40px 6px rgba(193,18,31,.35); } 50% { box-shadow: 0 0 70px 14px rgba(193,18,31,.55); } }
+.sky-flash { animation: skyFlash 14s linear infinite; }
+.win { animation: winBlink 5s ease-in-out infinite; }
+.red-pulse { animation: redPulse 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sky-flash, .win, .red-pulse { animation: none; } }

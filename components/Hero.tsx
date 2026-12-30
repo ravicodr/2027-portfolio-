@@ -1,69 +1,57 @@
 import { ArrowDownRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
+import BatSwarm from './BatSwarm';
+import Skyline from './Skyline';
 import { profile, stats } from '@/lib/data';
 
 export default function Hero() {
   return (
-    <section id="top" className="relative pt-28 pb-16 px-5 overflow-hidden">
-      <div className="mx-auto max-w-6xl grid lg:grid-cols-[1.15fr_1fr] rounded-[2.5rem] overflow-hidden border border-ink/10 bg-blush">
-        {/* left panel */}
-        <div className="relative p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-cream/80 px-4 py-1.5 text-xs font-semibold tracking-wide">
-            <span className="h-2 w-2 rounded-full bg-teal" /> Available for new projects
-          </span>
-          <h1 className="mt-6 leading-[0.95]">
-            <span className="block font-serif italic font-bold text-6xl sm:text-7xl lg:text-8xl text-ink">{profile.first}</span>
-            <span className="block font-sans font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink">{profile.last}</span>
-          </h1>
-          <p className="mt-3 font-serif italic text-xl text-plum">{profile.role}</p>
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/80">{profile.tagline}</p>
+    <section id="top" className="relative isolate overflow-hidden bg-night">
+      <div className="relative min-h-[100svh]">
+        {/* artwork (licensed by the site owner) */}
+        <div className="absolute inset-0 -z-30 bg-cover bg-[position:62%_center]" style={{ backgroundImage: "url('/gotham-dark.jpg')" }} />
+        {/* skyline + fog + lightning */}
+        <Skyline className="sky-flash absolute inset-x-0 bottom-0 -z-20 h-[46%] w-full opacity-70" />
+        <div className="fog absolute -left-1/4 bottom-[8%] -z-10 h-[30%] w-[150%] rounded-full bg-white/[0.07] blur-3xl" />
+        <div className="fog absolute -right-1/4 bottom-[26%] -z-10 h-[24%] w-[150%] rounded-full bg-white/[0.05] blur-3xl [animation-delay:-11s]" />
+        <div className="lightning pointer-events-none absolute inset-0 -z-10 bg-white/70 mix-blend-soft-light" />
+        <BatSwarm color="4,4,7" />
+        {/* vignette + text legibility */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_55%,transparent_30%,rgba(8,8,10,0.85)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/90 via-night/40 to-transparent lg:via-night/20" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night to-transparent" />
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 text-sm font-semibold hover:bg-plum transition-colors">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-6 pb-24 pt-32 lg:justify-center lg:pb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-blood">Available for new projects</p>
+          <h1 className="mt-3 font-display leading-[0.86] text-fog">
+            <span className="block text-7xl sm:text-8xl xl:text-[9.5rem]">Ravindra</span>
+            <span className="block text-7xl text-transparent [-webkit-text-stroke:2px_#e9e9ee] sm:text-8xl xl:text-[9.5rem]">Jadhav</span>
+          </h1>
+          <p className="mt-4 font-display text-2xl tracking-[0.3em] text-steel">{profile.role}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-fog/70">{profile.tagline}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#contact" className="red-pulse inline-flex items-center gap-2 bg-blood px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-night">
               Start a project <ArrowDownRight size={16} />
             </a>
-            <a href="#work" className="rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold hover:bg-ink hover:text-cream transition-colors">
-              View work
-            </a>
-            <a href="/resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-cream/70 px-6 py-3 text-sm font-semibold hover:bg-cream transition-colors">
-              <FileText size={16} /> Resume
-            </a>
+            <a href="#work" className="border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-blood hover:text-blood">View work</a>
+            <a href="/resume.pdf" className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-steel transition hover:text-fog"><FileText size={16} /> Resume</a>
           </div>
-
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-6 flex items-center gap-4 text-steel">
             {[
               { icon: Github, href: profile.github, label: 'GitHub' },
               { icon: Linkedin, href: profile.linkedin, label: 'LinkedIn' },
               { icon: Mail, href: `mailto:${profile.email}`, label: 'Email' },
             ].map(({ icon: Icon, href, label }) => (
-              <a key={label} href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
-                 className="grid h-10 w-10 place-items-center rounded-full bg-cream/80 hover:bg-orange hover:text-white transition-colors">
-                <Icon size={18} />
-              </a>
+              <a key={label} href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="transition hover:text-blood"><Icon size={20} /></a>
             ))}
           </div>
         </div>
-
-        {/* right panel */}
-        <div className="relative min-h-[360px] bg-cream/60">
-          <span className="absolute -top-10 -right-10 h-56 w-56 rounded-full bg-plum/80" />
-          <span className="absolute top-24 left-10 h-20 w-20 rounded-full bg-teal" />
-          <span className="absolute top-20 left-6 h-28 w-28 rounded-full border-2 border-orange" />
-          <span className="absolute bottom-10 right-10 h-40 w-40 rounded-full bg-orange" />
-          <div className="absolute inset-0 grid place-items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/profile.jpg" alt="Ravindra Jadhav"
-                 className="relative h-64 w-64 sm:h-72 sm:w-72 rounded-full object-cover object-top border-[6px] border-cream shadow-xl" />
-          </div>
-          <span className="absolute top-6 right-8 font-serif text-4xl text-cream/90">01</span>
-        </div>
       </div>
 
-      {/* stats */}
-      <div className="mx-auto mt-6 max-w-6xl grid grid-cols-3 gap-3 sm:gap-6">
+      <div className="relative z-10 grid grid-cols-3 border-y border-white/10 bg-night">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-3xl border border-ink/10 bg-cream px-4 py-5 text-center">
-            <div className="font-serif text-3xl sm:text-4xl font-bold">{s.value}</div>
-            <div className="mt-1 text-xs sm:text-sm text-muted">{s.label}</div>
+          <div key={s.label} className="border-r border-white/10 px-4 py-6 text-center last:border-r-0">
+            <div className="font-display text-4xl text-blood sm:text-5xl">{s.value}</div>
+            <div className="mt-1 text-xs uppercase tracking-widest text-steel">{s.label}</div>
           </div>
         ))}
       </div>

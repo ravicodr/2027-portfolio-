@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { Send, Mail, Phone, Linkedin, Github } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import { profile } from '@/lib/data';
+import Reveal from './Reveal';
 
 const field =
-  'w-full rounded-2xl border border-ink/15 bg-cream px-4 py-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/30 transition';
+  'w-full border border-white/15 bg-night/80 px-4 py-3 text-sm text-fog placeholder:text-steel outline-none focus:border-blood transition';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -46,28 +47,30 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="px-5 py-20">
+    <section id="contact" className="relative overflow-hidden px-5 py-24">
+      <div className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url('/gotham-dark.jpg')" }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-night via-night/40 to-night" />
       <Toaster position="top-center" />
-      <div className="mx-auto max-w-6xl grid lg:grid-cols-2 rounded-[2.5rem] overflow-hidden border border-ink/10">
-        <div className="bg-blush p-8 sm:p-12">
-          <p className="font-serif italic text-plum text-lg">05 · Contact</p>
-          <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-bold leading-tight">Let&apos;s build something together</h2>
-          <p className="mt-4 text-[15px] text-ink/80 max-w-md">
+      <Reveal className="relative mx-auto max-w-6xl"><div className="relative grid overflow-hidden border border-white/10 bg-night/70 backdrop-blur-sm lg:grid-cols-2">
+        <div className="p-8 sm:p-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-blood">Contact</p>
+          <h2 className="mt-2 font-display text-6xl leading-none sm:text-7xl">Let&apos;s build something together</h2>
+          <p className="mt-4 text-[15px] text-steel max-w-md">
             Tell me about your product or problem. I&apos;ll reply with a clear plan and a fixed quote.
           </p>
           <ul className="mt-8 space-y-3">
             {links.map(({ icon: Icon, label, href }) => (
               <li key={label}>
                 <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
-                   className="inline-flex items-center gap-3 text-sm font-medium hover:text-plum transition-colors">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-cream"><Icon size={18} /></span>
+                   className="inline-flex items-center gap-3 text-sm font-medium hover:text-blood transition-colors">
+                  <span className="grid h-10 w-10 place-items-center bg-ash text-blood"><Icon size={18} /></span>
                   {label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <form onSubmit={onSubmit} className="bg-cream p-8 sm:p-12 space-y-4">
+        <form onSubmit={onSubmit} className="border-t border-white/10 p-8 sm:p-12 space-y-4 lg:border-l lg:border-t-0">
           <div className="grid sm:grid-cols-2 gap-4">
             <input name="name" value={form.name} onChange={onChange} required placeholder="Your name" className={field} />
             <input name="email" type="email" value={form.email} onChange={onChange} required placeholder="Email" className={field} />
@@ -75,11 +78,11 @@ export default function Contact() {
           <input name="subject" value={form.subject} onChange={onChange} required minLength={5} placeholder="Subject" className={field} />
           <textarea name="message" value={form.message} onChange={onChange} required minLength={10} rows={5} placeholder="Tell me about your project" className={field} />
           <button disabled={loading}
-                  className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-7 py-3 text-sm font-semibold hover:bg-plum transition-colors disabled:opacity-60">
+                  className="inline-flex items-center gap-2 bg-blood px-7 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-night disabled:opacity-60">
             {loading ? 'Sending…' : 'Send message'} <Send size={15} />
           </button>
         </form>
-      </div>
+      </div></Reveal>
     </section>
   );
 }

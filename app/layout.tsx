@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: 'Ravindra Jadhav | Senior Full-Stack Developer',
   description:
     'Portfolio of Ravindra Jadhav, a senior full-stack developer (Node.js, NestJS, React/Next.js) building SaaS platforms, marketplaces and AI features.',
-  keywords: 'Full Stack Developer, MERN Stack, NestJS, Next.js, Node.js, React, AI, Portfolio',
   authors: [{ name: 'Ravindra Jadhav' }],
   openGraph: {
     title: 'Ravindra Jadhav | Senior Full-Stack Developer',
@@ -18,12 +17,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-      <body>
-        <Providers>{children}</Providers>
-      </body>
+      <head><link rel="icon" href="/favicon.ico" /></head>
+      <body><Providers>{children}</Providers></body>
     </html>
   );
 }
