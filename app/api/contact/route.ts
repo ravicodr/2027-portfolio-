@@ -4,8 +4,6 @@ import connectDB from '@/lib/mongodb';
 import Contact from '@/models/Contact';
 import { z } from 'zod';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 const contactSchema = z.object({
@@ -31,6 +29,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Send email via Resend — this is the critical step
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: 'Contact form is not available yet. Please email me directly.' },
+        { status: 503 }
+      );
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
       replyTo: validatedData.email,
@@ -71,23 +76,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(
       { error: error.message || 'Failed to send message' },
-      { status: 500 }
-    );
-  }
-}
-
-export async function GET(req: NextRequest) {
-  try {
-    await connectDB();
-    
-    const contacts = await Contact.find()
-      .sort({ createdAt: -1 })
-      .limit(50);
-
-    return NextResponse.json({ contacts }, { status: 200 });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message || 'Failed to fetch contacts' },
       { status: 500 }
     );
   }
