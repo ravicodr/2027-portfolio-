@@ -48,7 +48,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden px-5 py-24">
-      <div className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url('/gotham-dark.jpg')" }} />
+      <div className="absolute inset-0 bg-cover bg-center opacity-40" style={{ backgroundImage: "url('/hero.jpg')" }} />
       <div className="absolute inset-0 bg-gradient-to-b from-night via-night/40 to-night" />
       <Toaster position="top-center" />
       <Reveal className="relative mx-auto max-w-6xl"><div className="relative grid overflow-hidden border border-white/10 bg-night/70 backdrop-blur-sm lg:grid-cols-2">

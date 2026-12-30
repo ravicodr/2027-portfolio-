@@ -1,24 +1,22 @@
 import { ArrowDownRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
-import BatSwarm from './BatSwarm';
-import Skyline from './Skyline';
+import RainGlass from './RainGlass';
 import { profile, stats } from '@/lib/data';
 
 export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-night">
       <div className="relative min-h-[max(100svh,820px)] md:min-h-[100svh]">
-        {/* artwork (licensed by the site owner) */}
-        <div className="absolute inset-0 -z-30 bg-night bg-no-repeat bg-[length:auto_52%] bg-[position:50%_-120px] md:bg-cover md:bg-[position:62%_center]" style={{ backgroundImage: "url('/gotham-dark.jpg')" }} />
-        {/* skyline + fog + lightning */}
-        <Skyline className="sky-flash absolute inset-x-0 bottom-0 -z-20 h-[46%] w-full opacity-70" />
+        {/* artwork */}
+        <div data-rain-art className="absolute inset-0 -z-30 bg-night bg-no-repeat bg-[length:auto_44%] bg-[position:50%_-14px] md:top-14 md:left-[32%] md:bg-cover md:bg-center md:[mask-image:linear-gradient(to_right,transparent,black_30%)]" style={{ backgroundImage: "url('/hero.jpg')" }} />
+        <RainGlass src="/hero.jpg" />
+        {/* fog + lightning */}
         <div className="fog absolute -left-1/4 bottom-[8%] -z-10 h-[30%] w-[150%] rounded-full bg-white/[0.07] blur-3xl" />
         <div className="fog absolute -right-1/4 bottom-[26%] -z-10 h-[24%] w-[150%] rounded-full bg-white/[0.05] blur-3xl [animation-delay:-11s]" />
         <div className="lightning pointer-events-none absolute inset-0 -z-10 bg-white/70 mix-blend-soft-light" />
-        <BatSwarm color="4,4,7" />
         {/* vignette + text legibility */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_55%,transparent_30%,rgba(8,8,10,0.85)_100%)]" />
         <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-night/90 via-night/40 to-transparent md:block lg:via-night/20" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/60 via-45% to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/40 via-45% to-transparent md:hidden" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night to-transparent" />
 
         <div className="relative z-10 mx-auto flex min-h-[max(100svh,820px)] md:min-h-[100svh] max-w-6xl flex-col justify-end px-6 pb-24 pt-32 lg:justify-center lg:pb-16">
