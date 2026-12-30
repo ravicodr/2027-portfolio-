@@ -1,0 +1,234 @@
+{
+  "IWIYGI Marketplace": {
+    "shot": "/projects/iwiygi.jpg",
+    "summary": "A peer-to-peer marketplace where buyers and sellers list, negotiate offers, pay, ship and chat. I architected it from scratch, then owned its completion phase for a US startup client.",
+    "layers": [
+      {
+        "name": "Client",
+        "items": [
+          "Next.js 14",
+          "React 18",
+          "Redux Toolkit"
+        ],
+        "note": "Listings, offers, messaging, admin dashboards"
+      },
+      {
+        "name": "API",
+        "items": [
+          "NestJS",
+          "Socket.io",
+          "BullMQ"
+        ],
+        "note": "Microservices, webhooks, background jobs"
+      },
+      {
+        "name": "Data",
+        "items": [
+          "MySQL",
+          "TypeORM",
+          "Redis"
+        ],
+        "note": "ACID workflows, checkout caching"
+      },
+      {
+        "name": "Services",
+        "items": [
+          "PayPal PPCP",
+          "Stripe",
+          "Shippo",
+          "TaxJar"
+        ],
+        "note": "Payments, shipping, sales tax"
+      }
+    ],
+    "decisions": [
+      "PayPal flow is authorize, capture, payout, with webhooks across 8 event types and idempotent capture and disbursement",
+      "Payout is released only after buyer confirmation, which removed unintended fund releases",
+      "Shippo (UPS/USPS) covers rates, address validation, labels, tracking and refunds; TaxJar gives state-accurate US tax with an admin Tax Reports view",
+      "Blog/CMS module with an SEO Manager role, JSON-LD and sitemap; deployed on AWS EC2"
+    ],
+    "status": "live"
+  },
+  "AI-Powered Enterprise ERP": {
+    "shot": "/projects/erp.jpg",
+    "summary": "An ERP for inventory, orders and analytics, with AI assistance for product copy, stock insight and business questions.",
+    "layers": [
+      {
+        "name": "Client",
+        "items": [
+          "Next.js 14",
+          "React 18",
+          "Tailwind CSS",
+          "Recharts"
+        ],
+        "note": "App Router, server and client components"
+      },
+      {
+        "name": "API",
+        "items": [
+          "Next.js API routes",
+          "JWT",
+          "bcryptjs"
+        ],
+        "note": "Role checks on every protected route"
+      },
+      {
+        "name": "Data",
+        "items": [
+          "MongoDB",
+          "Mongoose"
+        ],
+        "note": "Products, orders, users"
+      },
+      {
+        "name": "AI",
+        "items": [
+          "OpenAI GPT-3.5"
+        ],
+        "note": "Descriptions, inventory insight, chat assistant"
+      }
+    ],
+    "decisions": [
+      "Four roles (Admin, Manager, Staff, Viewer) enforced with JWT and protected API routes",
+      "Creating an order updates inventory automatically, and low stock raises reorder alerts",
+      "Analytics dashboard covers revenue trend, top products, category split and order status",
+      "OpenAI GPT-3.5 handles content generation, inventory forecasting and a chat assistant"
+    ],
+    "status": "live"
+  },
+  "DevHire India": {
+    "shot": "/projects/devhire.jpg",
+    "summary": "An AI job board for software engineers in India, with full-time jobs, freelance gigs, a Gemini interview prep agent and employer tools.",
+    "layers": [
+      {
+        "name": "Client",
+        "items": [
+          "Next.js 14",
+          "Tailwind CSS"
+        ],
+        "note": "Hosted on Vercel"
+      },
+      {
+        "name": "Auth and API",
+        "items": [
+          "NextAuth.js",
+          "Node.js API routes"
+        ],
+        "note": "Candidate, employer and admin roles"
+      },
+      {
+        "name": "Data",
+        "items": [
+          "MongoDB",
+          "Cloudinary"
+        ],
+        "note": "Jobs, profiles, media"
+      },
+      {
+        "name": "Services",
+        "items": [
+          "Razorpay",
+          "Google Gemini",
+          "Daily.co"
+        ],
+        "note": "Billing, AI prep, video"
+      }
+    ],
+    "decisions": [
+      "Four-tier Razorpay payment integration for employers",
+      "Google Gemini powers the interview prep agent for candidates",
+      "Daily.co powers video interviews inside the product",
+      "Admin approval workflow before employer posts go live"
+    ],
+    "status": "live"
+  },
+  "AI Email Summarizer": {
+    "shot": "",
+    "summary": "Turns a crowded inbox into short summaries, categories and keywords, stored in PostgreSQL and exportable to CSV.",
+    "layers": [
+      {
+        "name": "Client",
+        "items": [
+          "React 18",
+          "TypeScript",
+          "Vite",
+          "Axios"
+        ],
+        "note": "Dashboard with filters and actions"
+      },
+      {
+        "name": "API",
+        "items": [
+          "Node.js",
+          "Express"
+        ],
+        "note": "RESTful endpoints"
+      },
+      {
+        "name": "Data",
+        "items": [
+          "Neon PostgreSQL",
+          "Drizzle ORM"
+        ],
+        "note": "Serverless Postgres"
+      },
+      {
+        "name": "AI",
+        "items": [
+          "OpenAI GPT-3.5"
+        ],
+        "note": "Summary, category, keywords"
+      }
+    ],
+    "decisions": [
+      "Processes 12+ emails in under 20 seconds with GPT summaries, classification and priority scoring",
+      "Each email also gets a category such as Meeting or Invoice, and extracted keywords",
+      "Summaries can be regenerated per email, filtered by category, deleted or exported as CSV",
+      "Full source and setup steps are on GitHub"
+    ],
+    "status": "offline"
+  },
+  "Cevrilo GST Invoicing": {
+    "shot": "",
+    "status": "private",
+    "summary": "A multi-company invoicing web app for small businesses in India, covering GST invoices, credit notes, part payments and reporting.",
+    "layers": [
+      {
+        "name": "Client",
+        "items": [
+          "JavaScript",
+          "PWA"
+        ],
+        "note": "Installable, works like an app"
+      },
+      {
+        "name": "API",
+        "items": [
+          "Node.js",
+          "Express"
+        ],
+        "note": "CSRF protection and rate limiting"
+      },
+      {
+        "name": "Data",
+        "items": [
+          "JSON storage"
+        ],
+        "note": "Separate data per business"
+      },
+      {
+        "name": "Quality",
+        "items": [
+          "Automated tests"
+        ],
+        "note": "Test suite covers core flows"
+      }
+    ],
+    "decisions": [
+      "GST invoices with CGST, SGST and IGST split and HSN/SAC codes",
+      "Credit notes, part payments and UPI QR codes on invoices",
+      "8 CSV-exportable reports",
+      "Per-business data isolation so companies never see each other\u2019s records"
+    ]
+  }
+}

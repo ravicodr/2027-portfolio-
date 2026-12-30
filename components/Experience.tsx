@@ -1,5 +1,5 @@
 import Reveal from './Reveal';
-import { experience } from '@/lib/data';
+import { experience, certification } from '@/lib/data';
 
 export default function Experience() {
   return (
@@ -19,6 +19,7 @@ export default function Experience() {
             </Reveal></li>
           ))}
         </ol>
+        <Reveal><p className="mt-12 border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-fog/80"><span className="font-semibold text-blood">Certification · </span>{certification}</p></Reveal>
       </div>
     </section>
   );

@@ -6,6 +6,8 @@ import { z } from 'zod';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
@@ -31,19 +33,20 @@ export async function POST(req: NextRequest) {
     // Send email via Resend — this is the critical step
     await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
+      replyTo: validatedData.email,
       to: process.env.CONTACT_EMAIL || 'rjadha757@gmail.com',
-      subject: `New Contact: ${validatedData.subject}`,
+      subject: `New Contact: ${validatedData.subject.replace(/[\r\n]+/g, ' ')}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #6366f1;">New Contact Form Submission</h2>
           <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p><strong>Name:</strong> ${validatedData.name}</p>
-            <p><strong>Email:</strong> ${validatedData.email}</p>
-            <p><strong>Subject:</strong> ${validatedData.subject}</p>
+            <p><strong>Name:</strong> ${esc(validatedData.name)}</p>
+            <p><strong>Email:</strong> ${esc(validatedData.email)}</p>
+            <p><strong>Subject:</strong> ${esc(validatedData.subject)}</p>
           </div>
           <div style="background: #ffffff; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
             <h3>Message:</h3>
-            <p style="line-height: 1.6;">${validatedData.message}</p>
+            <p style="line-height: 1.6;">${esc(validatedData.message)}</p>
           </div>
           <p style="color: #6b7280; font-size: 12px; margin-top: 20px;">
             Received at ${new Date().toLocaleString()}
