@@ -1,333 +1,71 @@
-'use client';
-
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Download, MapPin, Briefcase, Zap } from 'lucide-react';
-
-const roles = [
-  'Full Stack MERN Developer',
-  'Next.js & TypeScript Expert',
-  'AI Integration Specialist',
-  'SaaS & Enterprise Architect',
-];
-
-const floatingBadges = [
-  { label: 'React', x: '-left-6', y: 'top-8', delay: 0 },
-  { label: 'Next.js', x: '-right-4', y: 'top-16', delay: 0.3 },
-  { label: 'MongoDB', x: '-left-8', y: 'bottom-20', delay: 0.6 },
-  { label: 'Node.js', x: '-right-6', y: 'bottom-10', delay: 0.9 },
-  { label: 'TypeScript', x: 'left-4', y: '-top-4', delay: 1.2 },
-  { label: 'OpenAI', x: 'right-2', y: '-top-2', delay: 1.5 },
-];
-
-const stats = [
-  { value: '4+', label: 'Years Experience' },
-  { value: '15+', label: 'Projects Shipped' },
-  { value: '10K+', label: 'Daily Active Users' },
-  { value: '100%', label: 'Client Satisfaction' },
-];
+import { ArrowDownRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
+import { profile, stats } from '@/lib/data';
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    setMousePosition({
-      x: (centerX - x) / 15,
-      y: (y - centerY) / 15,
-    });
-  };
-
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-[5%] pt-32 pb-16 relative overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cosmic-purple/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-nebula-pink/8 rounded-full blur-[120px] pointer-events-none" />
+    <section id="top" className="relative pt-28 pb-16 px-5 overflow-hidden">
+      <div className="mx-auto max-w-6xl grid lg:grid-cols-[1.15fr_1fr] rounded-[2.5rem] overflow-hidden border border-ink/10 bg-blush">
+        {/* left panel */}
+        <div className="relative p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-cream/80 px-4 py-1.5 text-xs font-semibold tracking-wide">
+            <span className="h-2 w-2 rounded-full bg-teal" /> Available for new projects
+          </span>
+          <h1 className="mt-6 leading-[0.95]">
+            <span className="block font-serif italic font-bold text-6xl sm:text-7xl lg:text-8xl text-ink">{profile.first}</span>
+            <span className="block font-sans font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-ink">{profile.last}</span>
+          </h1>
+          <p className="mt-3 font-serif italic text-xl text-plum">{profile.role}</p>
+          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/80">{profile.tagline}</p>
 
-      <div className="max-w-[1400px] w-full grid grid-cols-1 lg:grid-cols-[1.2fr,1fr] gap-20 items-center">
-        {/* Left Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-6"
-        >
-          {/* Available badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 glass-effect rounded-full border border-green-500/30 w-fit"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-            </span>
-            <span className="text-sm text-green-400 font-semibold">Open to Work — Remote & Onsite</span>
-          </motion.div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 text-sm font-semibold hover:bg-plum transition-colors">
+              Start a project <ArrowDownRight size={16} />
+            </a>
+            <a href="#work" className="rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold hover:bg-ink hover:text-cream transition-colors">
+              View work
+            </a>
+            <a href="/resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-cream/70 px-6 py-3 text-sm font-semibold hover:bg-cream transition-colors">
+              <FileText size={16} /> Resume
+            </a>
+          </div>
 
-          <motion.h1
-            className="font-orbitron text-5xl lg:text-7xl font-extrabold leading-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-cosmic-purple via-nebula-pink to-moon-glow bg-clip-text text-transparent">
-              Ravindra Jadhav
-            </span>
-          </motion.h1>
-
-          {/* Animated rotating role */}
-          <motion.div
-            className="h-10 overflow-hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={roleIndex}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="text-2xl text-text-dim font-rajdhani font-semibold flex items-center gap-2"
-              >
-                <Zap className="w-5 h-5 text-moon-glow flex-shrink-0" />
-                {roles[roleIndex]}
-              </motion.p>
-            </AnimatePresence>
-          </motion.div>
-
-          <motion.p
-            className="text-lg text-text-white/80 leading-relaxed max-w-2xl"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-          >
-            Results-driven Full Stack developer with{' '}
-            <span className="text-cosmic-purple font-semibold">4+ years</span> architecting scalable
-            web applications and SaaS platforms. Specialized in{' '}
-            <span className="text-moon-glow font-semibold">AI-powered solutions</span> and
-            enterprise systems serving{' '}
-            <span className="text-nebula-pink font-semibold">10K+ users</span> daily.
-          </motion.p>
-
-          {/* Stats row */}
-          <motion.div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-          >
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ scale: 1.05 }}
-                className="glass-effect rounded-xl p-3 text-center border border-white/5 hover:border-cosmic-purple/40 transition-all"
-              >
-                <div className="font-orbitron text-xl font-bold bg-gradient-to-r from-cosmic-purple to-nebula-pink bg-clip-text text-transparent">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-text-dim mt-1">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap gap-4 pt-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-          >
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-gradient-to-r from-cosmic-purple to-nebula-pink rounded-xl font-semibold text-white shadow-lg shadow-cosmic-purple/50 hover:shadow-cosmic-purple/80 transition-all flex items-center gap-2"
-            >
-              <Mail className="w-5 h-5" />
-              Hire Me
-            </motion.a>
-
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 glass-effect rounded-xl font-semibold text-white hover:glow-border hover:border-cosmic-purple/50 transition-all flex items-center gap-2"
-            >
-              <Briefcase className="w-5 h-5" />
-              View Projects
-            </motion.a>
-
-            <motion.a
-              href="/resume.pdf"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-6 py-4 glass-effect rounded-xl font-semibold text-text-dim hover:text-white hover:border-cosmic-purple/50 transition-all flex items-center gap-2"
-            >
-              <Download className="w-5 h-5" />
-              Resume
-            </motion.a>
-          </motion.div>
-
-          <motion.div
-            className="flex items-center gap-6 pt-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <div className="flex items-center gap-2 text-sm text-text-dim">
-              <MapPin className="w-4 h-4 text-nebula-pink" />
-              Mumbai / Navi Mumbai, India
-            </div>
-            <div className="h-4 w-px bg-white/10" />
+          <div className="mt-8 flex items-center gap-3">
             {[
-              { icon: Github, href: 'https://github.com/ravicodr', label: 'GitHub' },
-              { icon: Linkedin, href: 'https://www.linkedin.com/in/ravindra-jadhav', label: 'LinkedIn' },
-              { icon: Mail, href: 'mailto:rjadha757@gmail.com', label: 'Email' },
-            ].map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                title={social.label}
-                className="w-10 h-10 glass-effect rounded-full flex items-center justify-center text-text-dim hover:text-cosmic-purple hover:glow-border transition-all"
-              >
-                <social.icon className="w-4 h-4" />
-              </motion.a>
+              { icon: Github, href: profile.github, label: 'GitHub' },
+              { icon: Linkedin, href: profile.linkedin, label: 'LinkedIn' },
+              { icon: Mail, href: `mailto:${profile.email}`, label: 'Email' },
+            ].map(({ icon: Icon, href, label }) => (
+              <a key={label} href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
+                 className="grid h-10 w-10 place-items-center rounded-full bg-cream/80 hover:bg-orange hover:text-white transition-colors">
+                <Icon size={18} />
+              </a>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        {/* Right - 3D Card */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="relative flex items-center justify-center"
-        >
-          {/* Floating tech badges */}
-          {floatingBadges.map((badge, i) => (
-            <motion.div
-              key={i}
-              className={`absolute ${badge.x} ${badge.y} z-20`}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1 + badge.delay, type: 'spring', stiffness: 200 }}
-            >
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: badge.delay }}
-                className="px-3 py-1.5 glass-effect rounded-full text-xs font-semibold text-cosmic-purple border border-cosmic-purple/30 shadow-lg shadow-cosmic-purple/20 whitespace-nowrap"
-              >
-                {badge.label}
-              </motion.div>
-            </motion.div>
-          ))}
+        {/* right panel */}
+        <div className="relative min-h-[360px] bg-cream/60">
+          <span className="absolute -top-10 -right-10 h-56 w-56 rounded-full bg-plum/80" />
+          <span className="absolute top-24 left-10 h-20 w-20 rounded-full bg-teal" />
+          <span className="absolute top-20 left-6 h-28 w-28 rounded-full border-2 border-orange" />
+          <span className="absolute bottom-10 right-10 h-40 w-40 rounded-full bg-orange" />
+          <div className="absolute inset-0 grid place-items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/profile.jpg" alt="Ravindra Jadhav"
+                 className="relative h-64 w-64 sm:h-72 sm:w-72 rounded-full object-cover object-top border-[6px] border-cream shadow-xl" />
+          </div>
+          <span className="absolute top-6 right-8 font-serif text-4xl text-cream/90">01</span>
+        </div>
+      </div>
 
-          <motion.div
-            onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => {
-              setIsHovering(false);
-              setMousePosition({ x: 0, y: 0 });
-            }}
-            animate={{
-              rotateY: isHovering ? mousePosition.x : 0,
-              rotateX: isHovering ? mousePosition.y : 0,
-            }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            style={{ perspective: 1500 }}
-            className="glass-effect rounded-3xl p-8 glow-border transform-gpu relative overflow-hidden w-full max-w-sm"
-          >
-            {/* Animated gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-cosmic-purple/20 via-transparent to-nebula-pink/20 pointer-events-none" />
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/3 to-transparent pointer-events-none"
-              animate={{ opacity: [0, 1, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            />
-
-            <div className="relative z-10 space-y-6">
-              <div className="text-center">
-                {/* Profile ring */}
-                <div className="relative w-32 h-32 mx-auto mb-6">
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cosmic-purple via-nebula-pink to-moon-glow"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <div className="absolute inset-[3px] rounded-full bg-space-black" />
-                  <div className="absolute inset-[4px] rounded-full overflow-hidden">
-                    <img
-                      src="/profile.jpg"
-                      alt="Ravindra Jadhav"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                <h3 className="text-xl font-orbitron font-bold text-star-white mb-1">
-                  Ravindra Jadhav
-                </h3>
-                <p className="text-text-dim text-sm">MERN Stack • AI • SaaS</p>
-              </div>
-
-              <div className="space-y-3">
-                {[
-                  { label: 'Location', value: 'Mumbai, India', color: 'text-nebula-pink' },
-                  { label: 'Experience', value: '4+ Years', color: 'text-moon-glow' },
-                  { label: 'Status', value: '● Open to Work', color: 'text-green-400' },
-                  { label: 'Specialty', value: 'AI + Full Stack', color: 'text-cosmic-purple' },
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.2 + index * 0.1 }}
-                    className="flex justify-between items-center py-2.5 border-b border-white/8 last:border-0"
-                  >
-                    <span className="text-text-dim text-sm">{item.label}</span>
-                    <span className={`font-semibold text-sm ${item.color}`}>{item.value}</span>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Tech stack mini icons */}
-              <div className="pt-2">
-                <p className="text-xs text-text-dim mb-3 text-center">Core Stack</p>
-                <div className="flex justify-center gap-2 flex-wrap">
-                  {['M', 'E', 'R', 'N', 'TS', 'AI'].map((tech, i) => (
-                    <motion.div
-                      key={i}
-                      whileHover={{ scale: 1.2, y: -2 }}
-                      className="w-8 h-8 rounded-lg bg-gradient-to-br from-cosmic-purple/30 to-nebula-pink/20 border border-cosmic-purple/30 flex items-center justify-center text-xs font-bold text-cosmic-purple"
-                    >
-                      {tech}
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+      {/* stats */}
+      <div className="mx-auto mt-6 max-w-6xl grid grid-cols-3 gap-3 sm:gap-6">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-3xl border border-ink/10 bg-cream px-4 py-5 text-center">
+            <div className="font-serif text-3xl sm:text-4xl font-bold">{s.value}</div>
+            <div className="mt-1 text-xs sm:text-sm text-muted">{s.label}</div>
+          </div>
+        ))}
       </div>
     </section>
   );
