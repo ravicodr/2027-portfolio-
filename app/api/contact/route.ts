@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { Resend } from 'resend';
 import connectDB from '@/lib/mongodb';
 import Contact from '@/models/Contact';
@@ -23,13 +23,15 @@ export async function POST(req: NextRequest) {
     // Validate input
     const validatedData = contactSchema.parse(body);
 
-    // Try to save to MongoDB — optional, won't block email if DB is down
-    try {
-      await connectDB();
-      await Contact.create(validatedData);
-    } catch (dbError) {
-      console.warn('MongoDB unavailable, skipping DB save:', dbError);
-    }
+    // Save to MongoDB after the response is sent, so a slow or unreachable database never delays the visitor
+    after(async () => {
+      try {
+        await connectDB();
+        await Contact.create(validatedData);
+      } catch (dbError) {
+        console.warn('MongoDB unavailable, skipping DB save:', dbError);
+      }
+    });
 
     // Send email via Resend — this is the critical step
     if (!process.env.RESEND_API_KEY) {
