@@ -95,7 +95,7 @@ export default function Work() {
                     <div className="overflow-hidden border border-white/10">
                       <div className="flex items-center gap-2 border-b border-white/10 bg-ash px-3 py-2 text-xs text-steel"><span className="h-2.5 w-2.5 rounded-full bg-blood" /><span className="h-2.5 w-2.5 rounded-full bg-white/30" /><span className="h-2.5 w-2.5 rounded-full bg-white/30" /><span className="ml-2 truncate">{cur.demo}</span></div>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={det.shot} alt={`${cur.title} screenshot`} className="w-full" loading="lazy" />
+                      <img src={det.shot} alt={`${cur.title} screenshot, a project by Ravindra Jadhav`} className="w-full" loading="lazy" />
                     </div>
                   ) : (
                     <div className="border border-white/10 bg-white/[0.04] p-6 text-sm text-steel">{det.status === 'private' ? 'There is no public demo for this project yet. A walkthrough is available on request.' : 'The hosted demo for this project is being redeployed. The full source and setup steps are on GitHub.'}</div>

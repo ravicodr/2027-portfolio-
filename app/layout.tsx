@@ -1,23 +1,52 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Providers from '@/components/Providers';
+import { profile } from '@/lib/data';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Ravindra Jadhav | Senior Full-Stack Developer',
-  description:
-    'Portfolio of Ravindra Jadhav, a senior full-stack developer (Node.js, NestJS, React/Next.js) building SaaS platforms, marketplaces and AI features.',
-  authors: [{ name: 'Ravindra Jadhav' }],
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Ravindra Jadhav | Senior Full-Stack Developer',
-    description: 'SaaS platforms, marketplaces and AI features, built end to end.',
-    type: 'website',
+    title: site.title,
+    description: site.shareDescription,
+    url: '/',
+    siteName: site.name,
+    type: 'profile',
+    firstName: 'Ravindra',
+    lastName: 'Jadhav',
+    images: [{ url: '/profile.jpg', alt: site.name }],
   },
+  twitter: {
+    card: 'summary',
+    title: site.title,
+    description: site.shareDescription,
+    images: ['/profile.jpg'],
+  },
+};
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Senior Full Stack Developer',
+  url: `${site.url}/`,
+  image: `${site.url}/profile.jpg`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Navi Mumbai', addressCountry: 'IN' },
+  knowsAbout: ['Node.js', 'NestJS', 'React', 'Next.js', 'TypeScript', 'MongoDB', 'AWS', 'AI chatbots', 'LLM integration'],
+  sameAs: [profile.linkedin, profile.github],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body><Providers>{children}</Providers></body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

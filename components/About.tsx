@@ -7,7 +7,7 @@ export default function About() {
         <Reveal>
           <div className="red-pulse relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/profile.jpg" alt="Ravindra Jadhav" className="h-full w-full object-cover object-top grayscale contrast-125" />
+            <img src="/profile.jpg" alt="Ravindra Jadhav, Senior Full Stack Developer" className="h-full w-full object-cover object-top grayscale contrast-125" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(8,8,10,0.9)_100%)]" />
             <div className="absolute inset-0 bg-gradient-to-t from-blood/30 via-transparent to-transparent mix-blend-multiply" />
             <div className="absolute inset-0 border border-white/15" />

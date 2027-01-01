@@ -22,7 +22,7 @@ export default function Hero() {
         <div className="relative z-10 mx-auto flex min-h-[max(100svh,820px)] md:min-h-[100svh] max-w-6xl flex-col justify-end px-6 pb-24 pt-32 lg:justify-center lg:pb-16">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-blood">Available for new projects</p>
           <h1 className="mt-3 font-display leading-[0.86] text-fog">
-            <span className="block text-7xl sm:text-8xl xl:text-[9.5rem]">Ravindra</span>
+            <span className="block text-7xl sm:text-8xl xl:text-[9.5rem]">Ravindra</span>{' '}
             <span className="block text-7xl text-transparent [-webkit-text-stroke:2px_#e9e9ee] sm:text-8xl xl:text-[9.5rem]">Jadhav</span>
           </h1>
           <p className="mt-4 font-display text-2xl tracking-[0.3em] text-steel">{profile.role}</p>
