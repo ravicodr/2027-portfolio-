@@ -14,8 +14,8 @@ export default function Home() {
       <Hero />
       <div className="relative">
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="fog absolute -left-1/4 top-[10%] h-[40vh] w-[150%] rounded-full bg-white/[0.04] blur-3xl" />
-          <div className="fog absolute -right-1/4 top-[55%] h-[40vh] w-[150%] rounded-full bg-white/[0.035] blur-3xl [animation-delay:-9s]" />
+          <div className="fog absolute -left-1/4 top-[10%] h-[40vh] w-[150%] rounded-full bg-line/[0.04] blur-3xl" />
+          <div className="fog absolute -right-1/4 top-[55%] h-[40vh] w-[150%] rounded-full bg-line/[0.035] blur-3xl [animation-delay:-9s]" />
         </div>
       <About />
       <Work />

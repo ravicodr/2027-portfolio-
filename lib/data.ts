@@ -7,6 +7,7 @@ export const profile = {
   location: 'Navi Mumbai, India',
   phone: '+91 91378 20401',
   phoneHref: 'tel:+919137820401',
+  whatsapp: 'https://wa.me/919137820401?text=Hi%20Ravindra%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.',
   email: 'rjadha757@gmail.com',
   github: 'https://github.com/ravicodr',
   linkedin: 'https://www.linkedin.com/in/ravindra-jadhav-119732250',

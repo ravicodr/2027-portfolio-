@@ -13,7 +13,7 @@ uniform vec4 img;      // x, y, w, h of the artwork, CSS px
 uniform vec2 fade;     // left edge and width of the artwork fade
 
 const float DROP_SCALE = 0.5; // smaller number, smaller drops
-const vec3 NIGHT = vec3(0.031,0.031,0.039);
+uniform vec3 NIGHT; // page background of the current theme
 
 float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){
@@ -195,6 +195,13 @@ export default function RainGlass({ src }: { src: string }) {
       pen.fillRect(x * SCALE - r, y * SCALE - r, r * 2, r * 2);
     };
 
+    const uNight = u('NIGHT');
+    const readTheme = () => {
+      const [cr, cg, cb] = getComputedStyle(document.documentElement).getPropertyValue('--night').trim().split(/\s+/).map(Number);
+      gl.uniform3f(uNight, cr / 255, cg / 255, cb / 255);
+    };
+    readTheme();
+
     let raf = 0, ready = false, onScreen = true, ratio = 16 / 9;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -284,12 +291,15 @@ export default function RainGlass({ src }: { src: string }) {
     };
     image.src = src;
 
+    const theme = new MutationObserver(() => { readTheme(); if (ready) sync(); });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
     const ro = new ResizeObserver(() => { if (ready) { layout(); sync(); } });
     ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
     io.observe(canvas);
     return () => {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); theme.disconnect();
       area.removeEventListener('pointermove', onMove);
       area.removeEventListener('pointerdown', onMove);
       area.removeEventListener('pointerleave', lift);

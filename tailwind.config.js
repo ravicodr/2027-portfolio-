@@ -4,12 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        night: '#08080a',
-        coal: '#111114',
-        ash: '#1b1b20',
-        steel: '#9a9aa6',
-        fog: '#e9e9ee',
-        blood: '#c1121f',
+        night: 'rgb(var(--night) / <alpha-value>)',
+        coal: 'rgb(var(--coal) / <alpha-value>)',
+        ash: 'rgb(var(--ash) / <alpha-value>)',
+        steel: 'rgb(var(--steel) / <alpha-value>)',
+        fog: 'rgb(var(--fog) / <alpha-value>)',
+        blood: 'rgb(var(--blood) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
         display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
